@@ -27,5 +27,15 @@ namespace ITKamianets.Engine.CharacterView
         [Header("Crouch")]
         [Tooltip("Crouch stays on after one press, until pressed again. Hold to crouch when off.")]
         public bool CrouchToggle;
+
+        [Header("VR")]
+        [Tooltip("In a headset, leave the character to a VRControls component (3d-constructor-vr-controls) on the same object when there is one.")]
+        public bool YieldToVRControls = true;
+
+        [Tooltip("In a headset without VRControls: the right stick turns by this many degrees per flick. Zero turns smoothly.")]
+        public float XRSnapTurnDegrees = 30f;
+
+        [Tooltip("Smooth turning speed in a headset, in degrees per second (when snap turning is zero).")]
+        public float XRTurnSpeed = 120f;
     }
 }

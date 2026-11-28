@@ -43,6 +43,7 @@ namespace ITKamianets.Engine.CharacterView
         private CharacterMotor _motor;
         private bool _sprintToggled;
         private bool _crouchToggled;
+        private bool _turnHeld;
 
         private void Awake()
         {
@@ -101,6 +102,19 @@ namespace ITKamianets.Engine.CharacterView
             }
 
             var actions = input.Player;
+
+            if (view.XRActive)
+            {
+                // A VR rig with its own controls drives the character; otherwise the simple VR path below.
+                if (settings.YieldToVRControls && GetComponent("VRControls") != null)
+                {
+                    return;
+                }
+
+                UpdateXR(actions, input.Scheme);
+                return;
+            }
+
             var stick = Vector2.ClampMagnitude(actions.Move.ReadValue<Vector2>(), 1f);
             var move = view.PlanarForward * stick.y + view.PlanarRight * stick.x;
 
@@ -111,6 +125,49 @@ namespace ITKamianets.Engine.CharacterView
                 Move = move,
                 Yaw = FacingYaw(move),
                 Sprint = Sprint(actions, stick, input.Scheme),
+                Jump = actions.Jump.WasPressedThisFrame(),
+                Crouch = Crouch(actions),
+            };
+
+            LastCommand = command;
+            _motor.SetCommand(command);
+        }
+
+        // VR: the body faces where the head looks, the left stick walks relative to it, and the right stick turns the rig
+        // (the camera's parent) around the character, snapping or smoothly.
+        private void UpdateXR(EngineInput.PlayerActions actions, InputScheme scheme)
+        {
+            IsAiming = false;
+            var stick = Vector2.ClampMagnitude(actions.Move.ReadValue<Vector2>(), 1f);
+            var move = view.PlanarForward * stick.y + view.PlanarRight * stick.x;
+
+            var turn = actions.Turn.ReadValue<float>();
+            var rig = view.transform.parent;
+            if (rig != null && rig != transform)
+            {
+                var angle = 0f;
+                if (settings.XRSnapTurnDegrees > 0f)
+                {
+                    var held = Mathf.Abs(turn) > 0.6f;
+                    if (held && !_turnHeld) angle = Mathf.Sign(turn) * settings.XRSnapTurnDegrees;
+                    _turnHeld = Mathf.Abs(turn) > 0.3f && (_turnHeld || held);
+                }
+                else if (Mathf.Abs(turn) > 0.15f)
+                {
+                    angle = turn * settings.XRTurnSpeed * Time.deltaTime;
+                }
+
+                if (angle != 0f)
+                {
+                    rig.RotateAround(transform.position, Vector3.up, angle);
+                }
+            }
+
+            var command = new CharacterCommand
+            {
+                Move = move,
+                Yaw = view.Yaw,
+                Sprint = Sprint(actions, stick, scheme),
                 Jump = actions.Jump.WasPressedThisFrame(),
                 Crouch = Crouch(actions),
             };

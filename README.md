@@ -8,6 +8,10 @@
 
 It reads actions from `3d-unity-input`, drives `3d-unity-character`, and stays in sync with `3d-constructor-character-view-camera` when the player switches between first and third person.
 
+### VR
+
+In a headset (`CharacterViewCamera.XRActive`) the controls step aside for `VRControls` from `3d-constructor-vr-controls` when it is on the same object. Without it they keep a simple VR path: the body faces where the head looks, the left stick walks relative to the head, and the right stick turns the rig (the camera's parent) around the character, by `XRSnapTurnDegrees` per flick or smoothly at `XRTurnSpeed`.
+
 ### Status
 
 Version 0.1: `CharacterViewControls`, placed next to the local player's `CharacterMotor`.
