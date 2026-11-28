@@ -51,6 +51,12 @@ namespace ITKamianets.Engine.CharacterView
 
         private void Start()
         {
+            FindView();
+        }
+
+        // The main camera may come later than the character (spawned with the level, or after a scene load): keep looking.
+        private void FindView()
+        {
             if (view == null && UnityEngine.Camera.main != null)
             {
                 view = UnityEngine.Camera.main.GetComponent<CharacterViewCamera>();
@@ -67,11 +73,23 @@ namespace ITKamianets.Engine.CharacterView
             _sprintToggled = false;
             _crouchToggled = false;
             IsAiming = false;
+
+            // The motor keeps its last command: without this a character switched off mid-run keeps running.
+            if (_motor != null)
+            {
+                LastCommand = new CharacterCommand { Yaw = _motor.Yaw };
+                _motor.SetCommand(LastCommand);
+            }
         }
 
         private void Update()
         {
             var input = EngineInput.Default;
+
+            if (view == null)
+            {
+                FindView();
+            }
 
             if (view == null || !input.PlayerEnabled)
             {
