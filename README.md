@@ -2,6 +2,26 @@
 
 `3d-constructor-character-view-controls` connects input to the character for the character-view constructor of the **IT-Kamianets 3D Engine**.
 
+### Install
+
+In Unity open Window > Package Manager > + > Add package from git URL and enter the URL with the version tag:
+
+```text
+https://github.com/IT-Kamianets/3d-constructor-character-view-controls.git#v0.3.0
+```
+
+or add it to `Packages/manifest.json` of the game (pin a tag, never a branch):
+
+```json
+{
+  "dependencies": {
+    "com.itkamianets.3d-constructor-character-view-controls": "https://github.com/IT-Kamianets/3d-constructor-character-view-controls.git#v0.3.0"
+  }
+}
+```
+
+The versions are the tags `v<version>`, listed on the [releases page](https://github.com/IT-Kamianets/3d-constructor-character-view-controls/releases) with their changelog. Unity needs 6000.6 or newer.
+
 ### Logic
 
 `3d-unity-character` moves a character but does not decide where "forward" is. This package does: forward is where the camera looks, and looking turns the character.
