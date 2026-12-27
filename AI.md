@@ -6,7 +6,7 @@ third-person differences, sprint and crouch. It reads actions from `3d-unity-inp
 the `CharacterMotor` of `3d-unity-character`, and follows the `CharacterViewCamera` of
 `3d-constructor-character-view-camera` (a dependency). Namespace `ITKamianets.Engine.CharacterView` (shared with
 the camera package), assembly `ITKamianets.Engine.CharacterView.Controls` (Runtime),
-`ITKamianets.Engine.CharacterView.Controls.Editor` (Editor, no code yet). Unity 6000.6. Version in `package.json`.
+`ITKamianets.Engine.CharacterView.Controls.Editor` (Editor, no code yet). Unity 6000.7. Version in `package.json`.
 
 ## Public API by file
 
@@ -54,7 +54,7 @@ the camera package), assembly `ITKamianets.Engine.CharacterView.Controls` (Runti
 
 CI does not run Unity (no license): C# is not compiled and `Tests/` do not run there. CI checks the changeset,
 `package.json`, the `.meta` pairs and the release step. Compile and run the Test Runner (EditMode and PlayMode)
-in Unity 6000.6 before opening a pull request, and say so in it.
+in Unity 6000.7 before opening a pull request, and say so in it.
 
 ## Releasing
 
