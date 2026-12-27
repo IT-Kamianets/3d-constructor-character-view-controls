@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "displayName": "IT-Kamianets 3D Engine: Character View Constructor Controls",
   "description": "Connects input to the character for the Character View constructor: camera-relative movement, look to turn, first/third-person control differences.",
-  "unity": "6000.6",
+  "unity": "6000.7",
   "license": "MIT",
   "author": {
     "name": "IT Kamianets"
